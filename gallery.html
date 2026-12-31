@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | Ayodhya Holidays</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fafbfd;--card:#fff;--text:#062f44;--muted:#5b6472;--line:#e3e6ea;--red:#e4062c;--gold:#f7a600;--teal:#0f766e;--grad:linear-gradient(90deg,#0f766e,#0e7490)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 8%;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{font:700 26px/1 Poppins,sans-serif;color:var(--red);text-align:center}
+.logo small{display:block;font:500 13px Inter,sans-serif;letter-spacing:4px;color:#2a9fd6}
+nav{display:flex;flex-wrap:wrap;gap:28px;font-size:18px}
+nav a[aria-current]{color:var(--red);border-bottom:3px solid var(--red);padding-bottom:6px}
+.actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.phone{border:1px solid var(--line);border-radius:40px;padding:8px 18px 8px 8px;font-weight:700;display:flex;gap:10px;align-items:center}
+.wa{background:#25d366;color:#fff;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-size:24px}
+.btn{display:inline-block;border-radius:40px;padding:17px 28px;font-weight:700;color:#fff;background:var(--grad)}
+.intro{text-align:center;padding:56px 8% 24px}
+h1{font:700 clamp(32px,5vw,52px)/1.2 Poppins,sans-serif;margin-bottom:24px}
+.jump{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.jump a{border:1px solid var(--teal);color:var(--teal);border-radius:30px;padding:10px 20px;font-weight:700}
+.terms{padding:32px 8%;scroll-margin-top:16px}
+h2{font:700 clamp(24px,3vw,34px) Poppins,sans-serif;margin-bottom:24px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:18px;padding:24px;line-height:1.65}
+.card h3{font:700 18px Poppins,sans-serif;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.card h3 i{color:var(--teal);width:24px;text-align:center}
+.card p{color:var(--muted)}
+.card ul{padding-left:20px;margin:10px 0;color:var(--muted)}
+.cancel{grid-column:1/-1;border-top-color:var(--red);background:#fff7f8}
+.cancel h3 i{color:var(--red)}
+.office{padding:56px 8% 90px;text-align:center}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:28px}
+.info>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;line-height:1.7}
+.info i{font-size:28px;color:var(--teal)}
+footer{background:#0b1f2a;color:#f1f5f9;padding:56px 8% 130px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;line-height:2}
+.cols .logo{text-align:left;color:#ff5268}
+footer h3{color:#5eead4}
+.cols a{display:block;color:#b6c4cf}
+.cols a:hover{color:#fff}
+.copy{text-align:center;border-top:1px solid #fff2;margin-top:32px;padding-top:20px;color:#b6c4cf}
+.float{position:fixed;right:28px;bottom:28px;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px #0004;font-size:42px}
+.float.call{bottom:118px;background:var(--grad);color:#fff;font-size:28px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:520px){.float{width:56px;height:56px;right:14px;bottom:14px;font-size:32px}.float.call{bottom:80px;font-size:22px}}
+.page{padding:32px 8% 80px}
+.intro p{color:var(--muted);font-size:18px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.photos figure{position:relative;height:240px;border-radius:18px;overflow:hidden;background:#dbeafe}
+.photos img{width:100%;height:100%;object-fit:cover}
+.photos figcaption{position:absolute;inset:auto 0 0;padding:28px 12px 12px;color:#fff;font-weight:700;text-align:center;background:linear-gradient(transparent,#000b)}
+form{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.full{grid-column:1/-1}
+input,select,textarea{width:100%;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:16px Inter,sans-serif}
+form button{border:0;cursor:pointer;font:700 16px Inter,sans-serif}
+.hero{text-align:center;padding:80px 24px 96px;background:#fff}
+.eyebrow{color:#b4533c;font-weight:700;letter-spacing:4px;font-size:14px;margin-bottom:20px}
+.hero h1{font:700 clamp(36px,5.5vw,78px)/1.15 "Playfair Display",serif;margin-bottom:24px}
+.hero p.lead{color:var(--muted);font-size:clamp(17px,2vw,23px);margin-bottom:40px}
+.insta{display:inline-flex;gap:14px;align-items:center;padding:8px 26px 8px 8px;border-radius:50px;color:#fff;font-weight:700;background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af);box-shadow:0 10px 24px #dd2a7b40}
+.insta i{width:46px;height:46px;border-radius:50%;background:#fff3;display:grid;place-items:center;font-size:24px}
+.insta small{display:block;font-weight:400}
+.wall{background:#f9f7f3;padding:80px 4%}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px}
+.media figure{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#0b1f2a}
+.media img,.media video{width:100%;height:100%;object-fit:cover}
+.media figcaption{position:absolute;inset:0 0 auto;padding:14px 14px 32px;color:#fff;font-weight:700;background:linear-gradient(#000a,transparent);pointer-events:none}
+.cta{text-align:center;padding:72px 24px;margin:80px 12px;border-radius:32px;background:#e6f4f1}
+.cta h2{font:700 clamp(28px,4vw,46px)/1.2 "Playfair Display",serif;margin-bottom:14px}
+.cta p{color:var(--muted);font-size:18px;margin-bottom:28px}
+.cta .btn{margin:6px}
+.cta .green{background:#0b7a3b}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">AYODHYA<small>HOLIDAYS</small></a>
+  <nav><a href="index.html">Home</a><a href="about-us.html">About Us</a><a href="tours.html">Tours</a><a href="gallery.html" aria-current="page">Gallery</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a></nav>
+  <div class="actions">
+    <a class="phone wlink"><span class="wa"><i class="fa-brands fa-whatsapp"></i></span>+91 00000 00000</a>
+    <a class="btn" href="index.html#quote">Enquire Now</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">GALLERY</p>
+    <h1>Moments From Our Journeys</h1>
+    <p class="lead">Real memories from our tours across India and abroad.</p>
+    <a class="insta" href="https://www.instagram.com/sreenidhi_holidays_/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i><span>Follow Us on Instagram<small>@sreenidhi_holidays_</small></span></a>
+  </section>
+  <section class="wall"><div class="media" id="media"></div></section>
+  <section class="cta">
+    <h2>Ready to create your own memories?</h2>
+    <p>Tell us where you want to go and we’ll plan the trip with you.</p>
+    <a class="btn" href="index.html#quote">Enquire Now</a>
+    <a class="btn green wlink">Chat on WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="cols">
+    <div><div class="logo">AYODHYA<small>HOLIDAYS</small></div><p>Trips to Dandeli, Goa, Pune and Coorg.</p></div>
+    <div><h3>Explore</h3><a href="index.html">Home</a><a href="index.html#tours">Tours</a><a href="gallery.html">Gallery</a></div>
+    <div><h3>Help</h3><a href="contact.html">Contact</a><a href="about-us.html">About Us</a><a href="terms.html">Terms &amp; Conditions</a></div>
+    <div><h3>Reach us</h3><a href="tel:+910000000000">+91 00000 00000</a><a href="mailto:info@example.com">info@example.com</a></div>
+  </div>
+  <p class="copy">© 2026 Ayodhya Holidays. All rights reserved.</p>
+</footer>
+
+<a class="float call" href="tel:+910000000000" aria-label="Call us"><i class="fa-solid fa-phone"></i></a>
+<a class="wa float wlink" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script>
+const PHONE = "910000000000"; // your WhatsApp number, with country code
+document.querySelectorAll(".wlink").forEach(a => { a.href = "https://wa.me/" + PHONE; a.target = "_blank"; });
+
+// Add your own files here. Photo: ["photo", file, caption]
+// Video: ["video", file, caption, cover image]
+const W = "https://commons.wikimedia.org/wiki/Special:FilePath/";
+const items = [
+  ["photo", W + "Dandeli_river_rafting.jpg?width=640", "Dandeli rafting"],
+  ["video", "videos/goa.mp4", "Goa", "https://upload.wikimedia.org/wikipedia/commons/e/ed/Palolem_beach.jpg"],
+  ["photo", W + "Shaniwar_Wada_fort,_Pune.jpg?width=640", "Shaniwar Wada, Pune"],
+  ["photo", W + "ABBEY_FALLS_%2CCOORG_%2CKARNATAKA.jpg?width=640", "Abbey Falls, Coorg"],
+  ["photo", W + "Anjuna_Beach%2C_Goa%2C_India%2C_Legendary_Curlies_beach_shack.jpg?width=640", "Anjuna Beach, Goa"],
+  ["photo", W + "Dandeli_River_Rafting_-_panoramio.jpg?width=640", "Kali River"],
+  ["video", "videos/coorg.mp4", "Coorg", W + "Abbey_Falls_in_Madikeri_%2C_Coorg.jpg?width=640"],
+  ["photo", W + "Pune_ShaniwarWada_DelhiGate.jpg?width=640", "Delhi Gate, Pune"]
+];
+items.forEach(([type, src, caption, cover]) => {
+  const fig = document.createElement("figure");
+  const el = document.createElement(type === "video" ? "video" : "img");
+  if (type === "video") {
+    Object.assign(el, {controls: true, playsInline: true, preload: "none", poster: cover});
+    el.setAttribute("aria-label", caption);
+    el.onplay = () => document.querySelectorAll("video").forEach(v => v !== el && v.pause());
+  } else {
+    Object.assign(el, {alt: caption, loading: "lazy"});
+  }
+  el.src = src;
+  const cap = document.createElement("figcaption");
+  cap.textContent = caption;
+  fig.append(el, cap);
+  document.getElementById("media").append(fig);
+});
+</script>
+</body>
+</html>
